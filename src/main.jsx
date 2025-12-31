@@ -7,8 +7,8 @@ import CssBaseline from '@mui/material/CssBaseline';
 
 const theme = createTheme({
   colorSchemes: {
-    light : true,
-    dark  : false
+    light : false,
+    dark  : true
   }
 });
 

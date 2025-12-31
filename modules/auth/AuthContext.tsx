@@ -1,18 +1,21 @@
 import { createContext, JSX, useState } from "react";
 
-export type User = {
-    isAuthenticated : false;
-} | {
+export type AuthenticatedUser = {
     isAuthenticated : true;
 
     username    : string;
     permissions : string[];
-};
+}
+export type User = {
+    isAuthenticated : false;
+} | AuthenticatedUser;
 
 export type LoginResult = { success: true } | { success: false, failureMsg: string };
 
 export interface AuthContextType {
     user: User;
+
+    getAuthenticatedUser: () => AuthenticatedUser;
 
     login:  (username: string, password: string) => Promise<LoginResult>;
     logout: () => Promise<void>;
@@ -28,6 +31,11 @@ export function AuthProvider ({ children }: { children: JSX.Element }) {
     const context: AuthContextType = {
         user: user,
 
+        getAuthenticatedUser: () => {
+            if (user.isAuthenticated) return user;
+
+            throw new Error("getAuthenticatedUser should only be called if the user is authenticated");
+        },
         login: async (username, password) => {
             if (username === "user" && password == "password") {
                 setUser({
